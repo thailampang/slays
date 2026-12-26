@@ -1,0 +1,123 @@
+/* Homepage sections, all screen sizes. Each is sized to fit one screen. */
+:root{--view:100svh}
+
+/* Hero walk-through */
+#entrance .stage{background:#2c1a16}
+#entrance .heroFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
+#entrance .doors,#entrance .glassglint,#entrance .inside,#entrance .herofoot{display:none!important}
+#entrance .shade{background:linear-gradient(90deg,#1a0d0ad9 0%,#1a0d0a8c 26%,transparent 50%);opacity:var(--shade,1)}
+html:not(.motion-off) #entrance{height:340svh}
+#entrance .stage{height:calc(100svh - var(--hero-header,96px))}
+@media(prefers-reduced-motion:no-preference){html:not(.motion-off) #entrance .stage{height:100svh}}
+#entrance #opening{left:var(--s);bottom:auto!important;top:46%;width:min(35vw,560px);max-width:none;transform:translateY(-50%)}
+#entrance #opening h1{font-size:clamp(44px,4.7vw,92px)!important;line-height:.98;margin:12px 0 28px}
+#entrance :is(#opening,#arrive){will-change:opacity}
+.walkCue{display:flex;align-items:center;gap:12px;margin:34px 0 0;font:400 14px/1.3 'DM Sans',Arial,sans-serif;color:#f6e8d9}
+.walkCue i{position:relative;width:1px;height:34px;background:#f6e8d955;overflow:hidden}
+.walkCue i:after{content:"";position:absolute;inset:0;background:#f6e8d9;animation:walkCue 1.9s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes walkCue{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.motion-off .walkCue{display:none}
+.arrive{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:end;justify-content:space-between;gap:28px;padding:150px var(--s) 5svh;background:linear-gradient(0deg,#1c0f0be8 0%,#1c0f0b99 45%,transparent);color:#fff6ea;opacity:0;visibility:hidden}
+.arrive h2{font:400 clamp(44px,5.2vw,96px)/.98 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:0}
+.arrive h2 em{color:#f0d3ae}
+.arrive>div{display:flex;align-items:center;gap:26px;flex:none}
+.arrive .pill{min-height:50px;display:inline-flex;align-items:center}
+.arriveAlt{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px}
+@media(prefers-reduced-motion:reduce){html #entrance,html:not(.motion-off) #entrance{height:auto}.walkCue{display:none}}
+
+/* Ready to wear */
+#slays-ready{display:flex;flex-direction:column;height:var(--view);min-height:540px;max-height:980px;padding:clamp(24px,4svh,44px) var(--s) 0;box-sizing:border-box}
+#slays-ready>header{display:flex!important;align-items:baseline;justify-content:space-between;border:0;padding:0;margin:0 0 clamp(14px,2.4svh,26px)}
+#slays-ready h2{font-size:clamp(40px,4.6vw,78px);margin:0}
+#slays-ready .fusionRail{flex:1;min-height:0;align-items:stretch}
+#slays-ready .fusionRail .heartCard{margin:0!important;height:100%;min-height:0}
+#slays-ready .fusionRail .heartCard>a{display:flex;flex-direction:column;height:100%;padding:0}
+#slays-ready .fusionRail img{flex:1;min-height:0;aspect-ratio:auto;object-position:50% 22%;border-radius:0!important}
+#slays-ready .fusionRail a span{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:12px 0 0}
+#slays-ready .fusionRail strong{font-size:clamp(21px,1.9vw,30px)}
+#slays-ready .fusionRail small{font-size:15px!important;color:#5A2928;text-transform:none;white-space:nowrap}
+a.fitStrip{margin:clamp(12px,2.2svh,24px) 0 0;padding:0;min-height:58px;flex-direction:row!important;align-items:center!important;color:inherit;text-decoration:none;font-size:15px}
+a.fitStrip b{font-weight:500;color:#5A2928}
+
+/* Tiya */
+#tiya-atelier .tIntro .tLine{margin-bottom:6px}
+@media(min-width:901px){#tiya-atelier{height:var(--view);min-height:560px;max-height:980px;padding-block:clamp(26px,4svh,48px);box-sizing:border-box}
+#tiya-atelier .tShelf{height:100%;display:flex;flex-direction:column;min-height:0}
+#tiya-atelier #tTrack{flex:1;min-height:0}
+#tiya-atelier .tLook{display:flex;flex-direction:column;height:100%}
+#tTrack .tLook>div{aspect-ratio:auto;flex:1;min-height:0}
+#tTrack .tLook img{object-fit:cover;object-position:50% 40%}}
+
+/* The colour edit: a line-up of looks */
+.lineup{--tint:#5b1524;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,58fr) minmax(330px,42fr);grid-template-rows:auto 1fr;column-gap:4vw;height:var(--view);min-height:560px;max-height:900px;box-sizing:border-box;padding:clamp(24px,5svh,56px) var(--s) clamp(20px,4svh,40px);background:#eee5da;color:#260101}
+.lineup:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--tint) 17%,transparent),transparent 62%);transition:background .6s}
+.lineup>*{position:relative}
+.lineup h2{grid-column:2;margin:0;font:400 clamp(42px,4.8vw,80px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.05em}
+.lineup h2 em{color:#7a3a45}
+.luStage{grid-column:1;grid-row:1/3;min-height:0;touch-action:pan-y;user-select:none}
+#luFigures{position:absolute;inset:0 0 8% 0}
+.luFig{position:absolute;bottom:0;left:0;height:92%;padding:0;border:0;background:none;transform-origin:50% 100%;transition:transform .85s cubic-bezier(.22,.8,.24,1),opacity .6s,filter .7s;-webkit-box-reflect:below 0 linear-gradient(transparent 91%,#0002)}
+.luFig img{display:block;height:100%;width:auto;max-width:none;pointer-events:none}
+.luFig[data-d="0"]{z-index:4}.luFig[data-d="1"]{z-index:3}.luFig[data-d="2"]{z-index:2}
+.luFig[data-d=gone],.luFig[data-d=wait]{pointer-events:none}
+.luPin{position:absolute;z-index:6;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;display:grid;place-items:center;animation:pinIn .45s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(.5s + var(--n)*.12s)}
+.luPin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#260101;font:600 14px/1 'DM Sans',Arial,sans-serif;box-shadow:0 3px 10px #26010138;transition:background-color .2s,color .2s}
+.luPin[aria-pressed=true] span,.luPin:hover span{background:#260101;color:#fff}
+@keyframes pinIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+#luDots{position:absolute;left:0;right:0;bottom:-6px;z-index:6;display:flex;justify-content:center}
+#luDots button{width:44px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center}
+#luDots button span{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #eee5da;transition:box-shadow .25s}
+#luDots button[aria-pressed=true] span{box-shadow:0 0 0 3px #eee5da,0 0 0 5px var(--c)}
+.luPanel{grid-column:2;align-self:center;min-width:0}
+.luHead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px}
+.luHead h3{margin:0;font:400 clamp(27px,2.3vw,36px)/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.03em}
+.luHead span{font-size:18px}
+.luRows{display:grid;gap:10px;margin:0 0 16px}
+.luRow{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:16px;padding:9px;border:0;background:#fffaf3;color:inherit;text-align:left;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s}
+.luRow[aria-pressed=true]{box-shadow:inset 0 0 0 1px #5A2928}
+.luRow i{position:relative;display:block;height:70px;overflow:hidden;background-color:#eadfd2;background-repeat:no-repeat}
+.luRow i b{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;background:#260101;color:#fff;font:600 12px/20px 'DM Sans',Arial,sans-serif;text-align:center}
+.luRow strong{display:block;font:500 16px/1.3 'DM Sans',Arial,sans-serif}
+.luRow small{display:block;margin-top:2px;font-size:14px!important;color:#6c5555;text-transform:none;letter-spacing:0}
+.luSizes{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:8px;min-height:46px;margin-bottom:12px;font-size:14px}
+.luSizes button{min-height:44px;border:1px solid #bfa995;background:#fffaf3;color:inherit;font:500 15px 'DM Sans',Arial,sans-serif}
+.luSizes button[aria-pressed=true]{background:#260101;color:#fff;border-color:#260101}
+.luSizes.missing button{border-color:#a3263a}.luSizes.missing>span{color:#a3263a}
+.luFree{grid-template-columns:1fr}
+.luAdd{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:0 24px;border:0;border-radius:30px;background:#260101;color:#fff;font:500 16px 'DM Sans',Arial,sans-serif;text-decoration:none;box-sizing:border-box}
+.luAdd:hover{background:#4c1019}.luAdd:disabled{background:#8d7d7d}
+.luMore{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:inherit;font-size:14px;text-underline-offset:5px}
+.luSwap>*{animation:luSwap .45s both;animation-delay:calc(var(--n,0)*.05s)}
+@keyframes luSwap{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.motion-off :is(.luFig,.luPin,.luSwap>*,.walkCue i:after){transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.luFig,.luPin,.luSwap>*{transition:none!important;animation:none!important}}
+#slays-ready h2{white-space:nowrap}#slays-ready h2 em{display:inline}
+#slays-ready>header{flex-direction:row!important}
+.pickGrid .tagLine{flex-wrap:nowrap;overflow:hidden}.pickGrid .tagLine span{white-space:nowrap}
+#wheel .hint,#wardrobe .briefNote{display:none}
+
+/* Larger screens: every homepage section fits the window */
+@media(min-width:901px) and (min-height:600px){
+#fresh{padding-block:clamp(28px,5svh,68px)}
+#fresh .pickGrid img{height:clamp(300px,calc(100svh - 300px),620px);aspect-ratio:auto}
+#wheel{padding-block:clamp(28px,5svh,62px) clamp(20px,4svh,52px)}#wheel #orbit{margin-top:clamp(6px,2svh,28px)}#wheel .spinhead h2{margin-block:4px}
+#wardrobe{padding-block:clamp(24px,4svh,64px)}#wardrobe .wardHead{padding-bottom:10px;margin-bottom:4px}#wardrobe .wardHead h2{margin:4px 0}
+#wardrobe .wardSpread{height:clamp(330px,calc(100svh - 305px),640px)}#wardrobe .wardPortrait,#wardrobe .wardPortrait img,#wardrobe .wardEditorial{height:100%;min-height:0;box-sizing:border-box}
+#wardrobe .wardTitleGroup{margin-block:auto!important;padding-bottom:12px}#wardrobe .wardEditorial{padding-block:10px}
+#wardrobe #archrow{margin-top:6px}#wardrobe #randomEdit{margin:8px 0 0}
+#edits{padding-block:clamp(16px,3svh,56px)}#edits .issueMast{padding:8px 0 6px;border-top:0}#edits .issueMast h2{margin:2px 0;font-size:clamp(40px,4.2vw,72px)}#edits .issueContents{margin:4px 0 8px}
+#edits .issueSpread{height:clamp(380px,calc(100svh - 262px),780px)}#edits :is(.issuePlate,.issuePlate img,.issueStory){height:100%;min-height:0;aspect-ratio:auto;box-sizing:border-box}#edits .issuePlate img{object-fit:cover}#edits .issueStory{padding-block:22px}#edits .issuePaging{margin-top:6px}
+#edits .issueInset img{height:auto;max-height:18svh}
+#arrivals{padding-block:clamp(16px,3svh,56px)}#arrivals .arrivalHead{padding-top:8px;border-top:0}#arrivals .arrivalHead h2{font-size:clamp(40px,4.4vw,74px)}#arrivals .arrivalTools{margin:4px 0 14px}
+#arrivals .arrivalImages{height:clamp(340px,calc(100svh - 300px),660px)}#arrivals .arrivalImages :is(#arrivalPhoto,#arrivalFabric){height:100%;min-height:0;aspect-ratio:auto}#arrivals .arrivalImages>#arrivalPhoto{object-fit:cover;width:100%}
+#arrivals .arrivalSpread:not(.indexOnly) .arrivalList{height:clamp(436px,calc(100svh - 205px),760px);overflow-y:auto;scrollbar-width:thin;padding-right:10px}
+#occasion{padding-block:clamp(18px,3.4svh,64px)}#occasion header{margin-bottom:0}#occasion .salonPortraits{margin-top:clamp(10px,2svh,32px)}
+#occasion .salonFrame{height:clamp(270px,calc(100svh - 375px),440px)}#occasion .salonLook[aria-pressed=true] .salonFrame{height:clamp(300px,calc(100svh - 335px),492px)}#occasion .salonLegend{margin-top:10px;padding-top:12px}
+#colourStudio{padding-block:clamp(24px,4svh,64px)}#colourStudio .railHeading{padding-top:14px}
+#mirror,#spot{padding-block:clamp(24px,4svh,64px)}#mirror .pairphoto,#mirror .pairphoto>img{height:clamp(460px,calc(100svh - 60px),760px)!important}
+#spot .spotphoto,#spot .spotphoto>img{height:clamp(460px,calc(100svh - 60px),760px)!important;object-fit:cover}
+#wardrobe #wardPhoto[src$="img-11.webp"]{object-position:50% 48%!important}
+#arrivals .arrivalImages{width:100%;aspect-ratio:auto;grid-template-columns:minmax(0,2.8fr) minmax(0,1fr)}#arrivals .arrivalImages>*{min-width:0}#arrivals #arrivalFabric img{width:100%;height:100%;object-fit:cover}
+#wheel{padding-block:22px 14px}
+.storyspread{padding-block:clamp(24px,4svh,64px)!important}
+}

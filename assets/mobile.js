@@ -4,22 +4,22 @@
  const store=$('storePage'),menu=$('mobileMenu'),home=$('boutiqueHome');
  const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 
- /* Menu: shopping first, then the label, then help */
- const links=menu.querySelector('.menuLinks');
- const byHref=h=>links.querySelector('a[href="'+h+'"]');
- const add=(href,text)=>{const a=document.createElement('a');a.href=href;a.textContent=text;a.onclick=()=>{menu.open=false};return a};
- const groups=[['Shop',['#shop','#shop/category/sarees','#shop/category/blouses','#slays-ready','#fresh','#perks']],['Slays India',['#tiya-atelier','#reels','#info/about']],['You and your orders',['#account','#wishlist','#search','#info/contact']]];
- const extra={'#slays-ready':'Ready-to-wear','#info/contact':'Contact the boutique'};
- const nodes=[];
- for(const [name,list] of groups){
-  const t=document.createElement('b');t.textContent=name;nodes.push(t);
-  for(const h of list)nodes.push(byHref(h)||add(h,extra[h]||h));
+ /* Menu: the four ways to shop, custom design, then everything else */
+ const links=menu.querySelector('.menuLinks'),title=menu.querySelector('summary');
+ const tile=(href,text,img)=>'<a href="'+href+'"><img src="'+img+'" alt="" loading="lazy"><span>'+text+'</span></a>';
+ if(phone.matches){
+  links.innerHTML='<div class="mTiles">'+tile('#shop/category/sarees','Sarees',images[0])+tile('#shop/category/blouses','Blouses',images[5])+tile('#shop/all?category=Western%20fusion','Ready to wear',images[28])+tile('#shop/all','Shop all',images[10])+'</div>'+
+   '<a class="mTiya" href="#tiya">Design your own with Tiya <span aria-hidden="true">→</span></a>'+
+   '<div class="mRest"><a href="#fresh">New &amp; best sellers</a><a href="#account">My account</a><a href="#info/about">Our story</a><a href="https://wa.me/919099941828">WhatsApp us</a><a href="#info/contact">Visit or contact</a><button type="button"></button></div>';
+  const motion=links.querySelector('button'),label=()=>{motion.textContent=document.documentElement.classList.contains('motion-off')?'Turn on motion':'Turn off motion'};
+  motion.onclick=()=>{$('motionBtn').click();label()};label();
+  links.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false});
  }
- const motion=document.createElement('button');motion.type='button';
- const label=()=>{motion.textContent=document.documentElement.classList.contains('motion-off')?'Turn on motion':'Turn off motion'};
- motion.onclick=()=>{$('motionBtn').click();label()};label();nodes.push(motion);
- links.append(...nodes);
- menu.addEventListener('toggle',()=>{document.documentElement.style.overflow=menu.open&&phone.matches?'hidden':''});
+ menu.addEventListener('toggle',()=>{
+  title.textContent=menu.open?'Close':'Menu';
+  document.documentElement.style.setProperty('--menu-top',$('masthead').getBoundingClientRect().bottom+'px');
+  document.documentElement.style.overflow=menu.open&&phone.matches?'hidden':'';
+ });
 
  /* Tab bar */
  const bar=document.createElement('nav');bar.id='tabBar';bar.setAttribute('aria-label','Quick navigation');

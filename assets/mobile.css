@@ -1,6 +1,6 @@
 /* Phone layout. Loaded only at 720px and below. */
 :root{--tabs:calc(58px + env(safe-area-inset-bottom,0px));--bar:60px}
-html{scroll-padding-top:calc(var(--bar) + 12px);-webkit-text-size-adjust:100%}
+html{scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
 .endpaper{padding-bottom:calc(var(--tabs) + 24px)!important}
 body[data-bottom=none] .endpaper{padding-bottom:24px!important}
 body[data-bottom=buy] .endpaper{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
@@ -16,10 +16,6 @@ body[data-bottom=tabs] #bagBtn{display:none}
 #mobileMenu>summary{min-width:84px;min-height:44px!important;display:flex!important;align-items:center;justify-content:center;gap:9px;font-size:14px}
 #mobileMenu>summary:before{content:"";width:18px;height:12px;background:linear-gradient(currentColor,currentColor) 0 0/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
 #mobileMenu[open]>summary:before{height:18px;background:linear-gradient(45deg,transparent 47%,currentColor 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,currentColor 47% 53%,transparent 53%)}
-#mobileMenu .menuLinks{max-height:calc(100dvh - var(--bar) - var(--tabs))!important;overscroll-behavior:contain;padding:6px 20px 22px}
-#mobileMenu .menuLinks b{font:500 12px/1 'DM Sans',Arial,sans-serif;letter-spacing:.04em;color:#7b5361;padding:20px 0 6px}
-#mobileMenu .menuLinks a{min-height:48px;display:flex;align-items:center}
-#mobileMenu .menuLinks button{min-height:48px;border:0;background:none;text-align:left;padding:0;font:400 14px 'DM Sans',Arial,sans-serif;color:#5d4a4f}
 .top{min-height:30px;display:flex;align-items:center;justify-content:center}
 .top a{font-size:12px!important;letter-spacing:.04em!important;padding:6px 12px}
 
@@ -34,13 +30,75 @@ body:not([data-bottom=tabs]) #tabBar{display:none}
 #tabBar i:empty{display:none}
 :is(#tabBar,#buyBar) :focus-visible{outline-offset:-4px!important}
 
-/* Hero film */
-html:not(.motion-off) #entrance{height:225svh!important}
-html:not(.motion-off) #entrance .stage{height:calc(100svh - var(--bar))!important;top:var(--bar)!important;min-height:420px}
-html:not(.motion-off) #entrance #opening{bottom:calc(var(--tabs) + 78px)!important}
-#entrance .heroFilm.phoneCut{object-position:50% 50%!important}
-#entrance .pill,#opening .heroBespoke{min-height:48px;display:inline-flex!important;align-items:center}
-#entrance #opening .fusionHeroNote{font-size:15px!important}
+/* Hero walk-through */
+:root{--view:calc(100svh - var(--bar) - var(--tabs))}
+html:not(.motion-off) #entrance{height:300svh!important}
+#entrance .stage,html:not(.motion-off) #entrance .stage{height:calc(100svh - var(--bar))!important;top:var(--bar)!important;min-height:420px}
+#entrance .heroFilm{object-position:50% 30%}
+#entrance .shade{background:linear-gradient(0deg,#1a0d0aeb 8%,#1a0d0ab0 30%,transparent 50%)}
+#entrance #opening{top:auto;bottom:calc(var(--tabs) + 58px)!important;width:calc(100% - 2*var(--s))!important;transform:none}
+#entrance #opening>small{display:none}
+#entrance #opening h1{font-size:clamp(38px,11vw,56px)!important;margin:0 0 16px}
+#entrance #opening .suratHeroActions{display:block;margin:0}
+.walkCue{position:absolute;right:0;bottom:13px;margin:0;gap:9px;font-size:13px}.walkCue i{height:26px}
+html:not(.motion-off) #entrance #opening h1{margin-bottom:14px}
+#entrance .pill,.arrive .pill{min-height:50px;display:inline-flex!important;align-items:center;font-size:15px}
+.arrive{display:block;padding:130px var(--s) calc(var(--tabs) + 24px)}
+.arrive h2{font-size:clamp(38px,11vw,56px);margin-bottom:16px}
+.arrive>div{gap:20px}
+
+/* Ready to wear, one screen */
+#slays-ready{min-height:440px;max-height:760px;padding:18px var(--s) 0}
+#slays-ready h2{font-size:38px}
+#slays-ready .editLink{margin:0!important}
+#slays-ready .fusionRail{padding-bottom:0;margin-right:calc(-1*var(--s));padding-right:var(--s);scrollbar-width:none}
+#slays-ready .fusionRail .heartCard{flex:0 0 78%}
+a.fitStrip{margin-top:10px;font-size:14px;min-height:52px}
+a.fitStrip b{white-space:nowrap}
+
+/* Tiya: title, then the showcase, then the button, together on one screen */
+#tiya-atelier{display:flex;flex-direction:column;gap:0;align-items:stretch;height:var(--view);min-height:460px;max-height:780px;box-sizing:border-box;padding:20px 0 16px var(--s)}
+#tiya-atelier .tIntro{display:contents}
+#tiya-atelier .tIntro small{display:none}
+#tiya-atelier .tIntro h2{font-size:40px;margin:0 0 4px}
+#tiya-atelier .tIntro .tLine{font-size:20px;margin:0 0 14px}
+#tiya-atelier .tShelf{order:2;flex:1;min-height:0;display:flex}
+#tiya-atelier #tTrack{flex:1;min-width:0;gap:12px}
+#tiya-atelier .tLook{flex:0 0 66%;height:100%;display:flex;flex-direction:column}
+#tTrack .tLook>div{flex:1;min-height:0;aspect-ratio:auto}
+#tTrack .tLook img{object-fit:cover;object-position:50% 45%}
+#tiya-atelier .tLook strong{font-size:22px;margin:8px 0 0}
+#tiya-atelier .tLook small{display:none}
+#tiya-atelier .tShelf>:not(#tTrack),#tiya-atelier .tIG{display:none!important}
+#tiya-atelier .tMake{order:3;margin:14px var(--s) 0 0;min-height:52px;padding:0 20px;font-size:16px;justify-content:space-between}
+
+/* Colour edit, one screen */
+.lineup{display:flex;flex-direction:column;height:var(--view);min-height:500px;max-height:800px;padding:16px var(--s) 12px}
+.lineup h2{font-size:36px}
+.luStage{flex:1;min-height:170px}
+#luFigures{inset:0 0 40px 0}
+#luDots{bottom:0}
+.luFig{height:96%;-webkit-box-reflect:unset}
+.luPanel{align-self:stretch}
+.luHead{margin:4px 0 8px}.luHead h3{font-size:25px}.luHead span{font-size:17px}
+.luRows{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.luRow{grid-template-columns:1fr;padding:8px 10px;min-height:48px}
+.luRow i,.luMore{display:none}
+.luRow strong{font-size:14px}.luRow small{font-size:12.5px!important;line-height:1.3}
+.luSizes{margin-bottom:8px}
+.luAdd{min-height:52px}
+
+/* Menu */
+#mobileMenu .menuLinks{position:fixed!important;top:var(--menu-top,60px)!important;left:0!important;right:0!important;bottom:var(--tabs)!important;width:auto!important;max-height:none!important;box-shadow:none!important;border:0!important;box-sizing:border-box;display:flex!important;flex-direction:column;gap:0;padding:14px var(--s) 12px!important;overflow:auto;background:#faf6ef!important}
+#mobileMenu:not([open]) .menuLinks{display:none!important}
+body[data-bottom=none] #mobileMenu .menuLinks,body[data-bottom=buy] #mobileMenu .menuLinks{bottom:0!important;z-index:70}
+#mobileMenu .mTiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1 1 auto;min-height:230px;max-height:420px}
+#mobileMenu .mTiles a{position:relative;min-height:0;padding:0;border:0;overflow:hidden;display:block;background:#3a0a18;color:#fff}
+#mobileMenu .mTiles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+#mobileMenu .mTiles span{position:absolute;inset:auto 0 0;padding:34px 12px 10px;background:linear-gradient(0deg,#1c0509d9,transparent);font:500 17px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:0}
+#mobileMenu a.mTiya{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin:10px 0 6px;padding:0 18px;border:0;background:#3a0a18;color:#fff6ea;font:500 16px 'DM Sans',Arial,sans-serif}
+#mobileMenu .mRest{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+#mobileMenu .mRest :is(a,button){min-height:46px;display:flex;align-items:center;padding:0;border:0;border-bottom:1px solid #e2d5c8;background:none;color:#3a1722;font:400 15px 'DM Sans',Arial,sans-serif;letter-spacing:0;text-align:left}
 .selectionNav{gap:8px!important;padding:12px var(--s)!important;scroll-snap-type:x proximity}
 .selectionNav a{min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #cdbcae;border-radius:22px;font-size:14px;letter-spacing:0!important;text-transform:none!important;scroll-snap-align:start;scroll-margin-left:var(--s)}
 
@@ -126,3 +184,26 @@ body:not([data-bottom=buy]) #buyBar{display:none}
 .studioPiece .moreHint,.arrivalList .hangerHeart{display:none}
 #arrivals .arrivalSpread:not(.indexOnly) .arrivalList [data-favorite]{display:none}
 .storePage a[href="#tiya-atelier"]{min-height:44px;display:inline-flex;align-items:center}
+
+/* Every homepage section fits between the header and the tab bar */
+#fresh{height:var(--view);min-height:430px;max-height:720px;box-sizing:border-box;padding-block:18px 14px;display:flex;flex-direction:column}
+#fresh .pickHead{flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+#fresh .pickHead h2{font-size:34px}#fresh .pickHead h2 em{display:inline}#fresh .pickHead button{padding-inline:7px;font-size:13px;white-space:nowrap}
+#fresh .pickGrid{flex:1;min-height:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--s));padding-inline:var(--s);scroll-padding-inline:var(--s)}
+#fresh .storeTile{flex:0 0 68%;scroll-snap-align:start}
+#fresh .storeTile>a img{height:clamp(240px,calc(var(--view) - 232px),500px);width:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 25%}
+#fresh .tagLine{margin:8px 0 0}
+#festival .season,#letters .noteSpread{height:var(--view);min-height:430px;max-height:700px;grid-template-rows:minmax(0,1fr) auto}
+#festival .season img,#letters .noteSpread img{height:100%;min-height:0;object-position:50% 30%}
+#festival .season>div,#letters .noteSpread>div{padding:20px var(--s) 22px}
+#festival .season p{display:none}#festival .season h2{margin:4px 0 8px;font-size:36px}
+#letters blockquote{margin:12px 0;font-size:23px;padding-right:0}#letters .noteSpread>div{padding-bottom:72px}
+#wheel{padding-block:20px 16px}#wheel .spinhead small{display:none}#wheel #orbit{margin-top:6px}#wheel .spinhead h2{margin-top:0;font-size:36px}
+#arrivals{padding-block:16px}#arrivals .arrivalHead{border-top:0;padding-top:0}#arrivals .arrivalHead h2{font-size:34px}#arrivals :is(.catalogMode,#arrivalCount){display:none}
+#arrivals .arrivalTools{margin:2px 0 12px;padding:0}
+#arrivals .arrivalImages,#arrivals .arrivalImages :is(#arrivalPhoto,#arrivalFabric){height:clamp(190px,calc(var(--view) - 320px),460px);min-height:0;aspect-ratio:auto}
+#arrivals .arrivalFeature figcaption{padding-top:10px}
+#moreToggle{margin-block:18px}
+#surat{padding-block:20px}#surat .postIntro p,#surat .postIntro .eyebrow{display:none}#surat .postIntro h2{font-size:34px;margin:0}
+#surat .postcard figure,#surat .postcard figure img{max-height:calc(var(--view) - 170px)}
+@media(max-height:680px){#wheel .print{scale:.86;transform-origin:50% 0}#wheel #orbit{height:250px}}
