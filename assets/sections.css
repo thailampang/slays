@@ -7,9 +7,9 @@
 #entrance .heroFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
 #entrance .doors,#entrance .glassglint,#entrance .inside,#entrance .herofoot{display:none!important}
 #entrance .shade{background:linear-gradient(90deg,#1a0d0ad9 0%,#1a0d0a8c 26%,transparent 50%);opacity:var(--shade,1)}
-html:not(.motion-off) #entrance{height:340svh}
+html:not(.x) #entrance{height:340svh;overflow:visible}
 #entrance .stage{height:calc(100svh - var(--hero-header,96px))}
-@media(prefers-reduced-motion:no-preference){html:not(.motion-off) #entrance .stage{height:100svh}}
+html:not(.x) #entrance .stage{height:100svh;position:sticky;top:0}
 #entrance #opening{left:var(--s);bottom:auto!important;top:46%;width:min(35vw,560px);max-width:none;transform:translateY(-50%)}
 #entrance #opening h1{font-size:clamp(44px,4.7vw,92px)!important;line-height:.98;margin:12px 0 28px}
 #entrance :is(#opening,#arrive){will-change:opacity}
@@ -17,14 +17,13 @@ html:not(.motion-off) #entrance{height:340svh}
 .walkCue i{position:relative;width:1px;height:34px;background:#f6e8d955;overflow:hidden}
 .walkCue i:after{content:"";position:absolute;inset:0;background:#f6e8d9;animation:walkCue 1.9s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes walkCue{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
-.motion-off .walkCue{display:none}
 .arrive{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:end;justify-content:space-between;gap:28px;padding:150px var(--s) 5svh;background:linear-gradient(0deg,#1c0f0be8 0%,#1c0f0b99 45%,transparent);color:#fff6ea;opacity:0;visibility:hidden}
 .arrive h2{font:400 clamp(44px,5.2vw,96px)/.98 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:0}
 .arrive h2 em{color:#f0d3ae}
 .arrive>div{display:flex;align-items:center;gap:26px;flex:none}
 .arrive .pill{min-height:50px;display:inline-flex;align-items:center}
 .arriveAlt{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px}
-@media(prefers-reduced-motion:reduce){html #entrance,html:not(.motion-off) #entrance{height:auto}.walkCue{display:none}}
+@media(prefers-reduced-motion:reduce){.walkCue i:after{animation:none}}
 
 /* Ready to wear */
 #slays-ready{display:flex;flex-direction:column;height:var(--view);min-height:540px;max-height:980px;padding:clamp(24px,4svh,44px) var(--s) 0;box-sizing:border-box}

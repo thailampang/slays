@@ -1,37 +1,49 @@
 /* Hero walk-through, colour edit line-up and prices. Uses the shop's own products, bag and store helpers. */
 (()=>{
- const by=id=>document.getElementById(id),root=document.documentElement;
+ const by=id=>document.getElementById(id);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const still=()=>reduced.matches||root.classList.contains('motion-off');
 
- /* Hero: the film finishes at 84% of the scroll, then holds on the finished interior. */
+ /* Hero: scrolling moves the film. It finishes at 84% of the scroll, then holds on the finished interior.
+    A small preview loads first, then the sharp film replaces it; both are held in memory, so
+    scrubbing never waits for the network. With the device's own
+    reduced-motion setting on, it cuts from outside to inside instead of travelling. */
  {
-  const hero=by('entrance'),stage=hero.querySelector('.stage'),film=by('heroFilm'),start=by('opening'),end=by('arrive');
-  let shown=0,frame=0;
+  const hero=by('entrance'),stage=hero.querySelector('.stage'),start=by('opening'),end=by('arrive');
+  let film=by('heroFilm'),shown=0,frame=0,primed=false;
   const ramp=(x,a,b)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
   const progress=()=>{
-   if(still())return 0;
    const top=hero.getBoundingClientRect().top+scrollY,stick=parseFloat(getComputedStyle(stage).top)||0;
    return Math.min(1,Math.max(0,scrollY/Math.max(1,hero.offsetHeight-stage.offsetHeight+top-stick)));
   };
   const show=(el,o,y)=>{el.style.opacity=o;el.style.visibility=o<.02?'hidden':'visible';el.style.translate='0 '+y+'px'};
   function step(){
    frame=0;if(!hero.getClientRects().length)return;
-   const p=progress(),out=ramp(p,.05,.2),inn=ramp(p,.76,.88);
-   show(start,1-out,-36*out);show(end,inn,30*(1-inn));
+   const p=progress(),calm=reduced.matches,out=ramp(p,.05,.2),inn=ramp(p,.76,.88);
+   show(start,1-out,calm?0:-36*out);show(end,inn,calm?0:30*(1-inn));
    stage.style.setProperty('--shade',(1-out).toFixed(3));
-   if(!film.duration)return;
-   const goal=Math.min(1,p/.84)*(film.duration-.06);
-   if(!film.seeking){const gap=goal-shown;shown=Math.abs(gap)<.03?goal:shown+gap*.3;if(Math.abs(film.currentTime-shown)>.01)film.currentTime=shown}
+   if(!film.duration||film.readyState<2)return;
+   const last=film.duration-.06,goal=calm?(p<.4?0:last):Math.min(1,p/.84)*last;
+   if(!film.seeking){const gap=goal-shown;shown=calm||Math.abs(gap)<.03?goal:shown+gap*.3;if(Math.abs(film.currentTime-shown)>.01)film.currentTime=shown}
    if(Math.abs(goal-shown)>.001||film.seeking)frame=requestAnimationFrame(step);
   }
   const wake=()=>{if(!frame)frame=requestAnimationFrame(step)};
   for(const e of ['scroll','resize','pageshow','hashchange'])addEventListener(e,wake,{passive:true});
-  for(const e of ['loadedmetadata','loadeddata'])film.addEventListener(e,wake);
   reduced.addEventListener('change',wake);
-  new MutationObserver(wake).observe(root,{attributes:true,attributeFilter:['class']});
-  /* iOS paints seeked frames only after the video has been started once. */
-  addEventListener('touchstart',()=>{const q=film.play();if(q)q.then(()=>{film.pause();wake()}).catch(()=>{})},{once:true,passive:true});
+  /* iPhones paint seeked frames only once the video has been started. Try on load, then on each tap until it takes. */
+  const prime=()=>{if(primed||film.readyState<2)return;const q=film.play();if(q)q.then(()=>{film.pause();primed=true;wake()}).catch(()=>{})};
+  const attach=v=>{for(const e of ['loadeddata','canplay','seeked'])v.addEventListener(e,()=>{if(v===film)wake()});v.addEventListener('loadeddata',()=>{if(v===film)prime()})};
+  for(const e of ['touchend','pointerup','click'])addEventListener(e,prime,{passive:true});
+  const load=url=>fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b));
+  const url=film.dataset.pick;attach(film);
+  const sharpen=src=>{
+   if(film.readyState<2&&!film.src){film.src=src;film.load();return}
+   const next=film.cloneNode();next.removeAttribute('poster');next.style.opacity=0;next.muted=true;next.src=src;film.after(next);attach(next);
+   next.addEventListener('loadeddata',()=>{
+    next.addEventListener('seeked',()=>{const old=film;film=next;primed=false;next.style.opacity='';prime();wake();setTimeout(()=>old.remove(),150)},{once:true});
+    next.currentTime=Math.max(.01,shown);
+   },{once:true});next.load();
+  };
+  load(url.replace('.mp4','-lite.mp4')).then(src=>{if(!film.src){film.src=src;film.load()}}).catch(()=>{}).then(()=>load(url)).then(sharpen).catch(()=>{if(!film.src){film.src=url;film.load()}});
   wake();
  }
 

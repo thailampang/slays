@@ -32,8 +32,8 @@ body:not([data-bottom=tabs]) #tabBar{display:none}
 
 /* Hero walk-through */
 :root{--view:calc(100svh - var(--bar) - var(--tabs))}
-html:not(.motion-off) #entrance{height:300svh!important}
-#entrance .stage,html:not(.motion-off) #entrance .stage{height:calc(100svh - var(--bar))!important;top:var(--bar)!important;min-height:420px}
+html:not(.x) #entrance{height:300svh!important}
+#entrance .stage,html:not(.x) #entrance .stage{height:calc(100svh - var(--bar))!important;top:var(--bar)!important;min-height:420px}
 #entrance .heroFilm{object-position:50% 30%}
 #entrance .shade{background:linear-gradient(0deg,#1a0d0aeb 8%,#1a0d0ab0 30%,transparent 50%)}
 #entrance #opening{top:auto;bottom:calc(var(--tabs) + 58px)!important;width:calc(100% - 2*var(--s))!important;transform:none}
@@ -41,7 +41,7 @@ html:not(.motion-off) #entrance{height:300svh!important}
 #entrance #opening h1{font-size:clamp(38px,11vw,56px)!important;margin:0 0 16px}
 #entrance #opening .suratHeroActions{display:block;margin:0}
 .walkCue{position:absolute;right:0;bottom:13px;margin:0;gap:9px;font-size:13px}.walkCue i{height:26px}
-html:not(.motion-off) #entrance #opening h1{margin-bottom:14px}
+html:not(.x) #entrance #opening h1{margin-bottom:14px}
 #entrance .pill,.arrive .pill{min-height:50px;display:inline-flex!important;align-items:center;font-size:15px}
 .arrive{display:block;padding:130px var(--s) calc(var(--tabs) + 24px)}
 .arrive h2{font-size:clamp(38px,11vw,56px);margin-bottom:16px}
