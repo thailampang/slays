@@ -37,7 +37,7 @@ body:not([data-bottom=tabs]) #tabBar{display:none}
 /* Hero film */
 html:not(.motion-off) #entrance{height:225svh!important}
 html:not(.motion-off) #entrance .stage{height:calc(100svh - var(--bar))!important;top:var(--bar)!important;min-height:420px}
-html:not(.motion-off) #entrance #opening{bottom:calc(var(--tabs) + 58px)!important}
+html:not(.motion-off) #entrance #opening{bottom:calc(var(--tabs) + 78px)!important}
 #entrance .heroFilm.phoneCut{object-position:50% 50%!important}
 #entrance .pill,#opening .heroBespoke{min-height:48px;display:inline-flex!important;align-items:center}
 #entrance #opening .fusionHeroNote{font-size:15px!important}
@@ -65,7 +65,7 @@ input[type=range]{min-height:44px}
 #moreToggle span span{display:block;margin-top:4px;font-weight:400;font-size:14px;color:#6c585c}
 #moreToggle:after{content:"+";font-size:26px;font-weight:300}
 #moreToggle[aria-expanded=true]:after{content:"−"}
-#boutiqueHome .filters{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;width:100vw;max-width:none;margin-inline:calc(-1*var(--s));padding-inline:var(--s)}
+#boutiqueHome .filters{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;width:calc(100% + 2*var(--s));max-width:none;margin-inline:calc(-1*var(--s));padding-inline:var(--s)}
 #arrivals *{min-width:0}
 #boutiqueHome .filters button{flex:none;min-width:44px;padding-inline:6px}
 
