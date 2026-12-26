@@ -1,5 +1,6 @@
 /* Homepage sections, all screen sizes. Each is sized to fit one screen. */
 :root{--view:100svh}
+[tabindex="-1"]:focus{outline:none!important}
 
 /* Hero walk-through */
 #entrance .stage{background:#2c1a16}
